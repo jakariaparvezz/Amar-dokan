@@ -1,0 +1,19 @@
+# Environment secrets
+.env
+
+# Dependencies
+/vendor/
+
+# Logs
+*.log
+
+# Temporary files
+.tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/

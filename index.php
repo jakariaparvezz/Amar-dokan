@@ -4,6 +4,7 @@
 // 1. DATABASE CONNECTION
 // ==========================================
 require_once "includes/db.php";
+require_once "includes/auth.php";
 
 
 // ==========================================
@@ -82,93 +83,32 @@ $popularProducts = $popularStmt->fetchAll();
      NAVBAR
 ========================================== -->
 
-<?php require_once 'includes/auth.php'; ?>
-
-<?php if (isLoggedIn()): ?>
-
-    <a href="my-account.php">
-        My Account
-    </a>
-
-    <?php if ($_SESSION['user_role'] === 'admin'): ?>
-
-        <a href="admin/dashboard.php">
-            Admin Dashboard
-        </a>
-
-    <?php endif; ?>
-
-    <a href="logout.php">
-        Logout
-    </a>
-
-<?php else: ?>
-
-    <a href="login.php">
-        Login
-    </a>
-
-    <a href="register.php">
-        Register
-    </a>
-
-<?php endif; ?>
-
-
-
 <header class="navbar">
-
     <div class="container nav-container">
-
-        <a href="index.php" class="logo">
-            Amar<span>Dokan</span>
-        </a>
-
-
-        <!-- SEARCH -->
-        <form class="search-form"
-              action="products.php"
-              method="GET">
-
-            <input
-                type="text"
-                name="search"
-                placeholder="Search products..."
-            >
-
-            <button type="submit">
-                🔍
-            </button>
-
+        <a href="index.php" class="logo">Amar<span>Dokan</span></a>
+        <form class="search-form" action="products.php" method="GET">
+            <input type="text" name="search" placeholder="Search products...">
+            <button type="submit" aria-label="Search">🔍</button>
         </form>
-
-
-        <!-- NAVIGATION -->
         <nav class="nav-links">
-
             <a href="index.php">Home</a>
-
             <a href="products.php">Products</a>
-
-            <a href="#">Categories</a>
-
-            <a href="#">Login</a>
-
-            <a href="#">🛒 Cart</a>
-
+            <a href="cart.php">🛒 Cart</a>
+            <?php if (isLoggedIn()): ?>
+                <a href="my-account.php">My Account</a>
+                <a href="my-orders.php">My Orders</a>
+                <?php if ($_SESSION['user_role'] === 'admin'): ?>
+                    <a href="admin/dashboard.php">Admin</a>
+                <?php endif; ?>
+                <a href="logout.php">Logout</a>
+            <?php else: ?>
+                <a href="login.php">Login</a>
+                <a href="register.php">Register</a>
+            <?php endif; ?>
         </nav>
-
-
-        <!-- MOBILE MENU -->
-        <button class="menu-toggle"
-                id="menuToggle">
-            ☰
-        </button>
-
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
     </div>
-
 </header>
-
 
 <!-- ==========================================
      HERO SECTION
@@ -255,8 +195,8 @@ $popularProducts = $popularStmt->fetchAll();
 
             <?php foreach ($categories as $category): ?>
 
-                <a href="products.php"
-                   class="category-card">
+                <a href="products.php?category_id=<?= (int)$category['id'] ?>"
+                   class="category-card" >
 
 
                     <!-- CATEGORY ICON -->

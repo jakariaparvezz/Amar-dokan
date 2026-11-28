@@ -38,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $price = $_POST['price'] ?? '';
     $stock = $_POST['stock'] ?? '';
     $categoryId = $_POST['category_id'] ?? '';
-    $imageUrl = trim($_POST['image_url'] ?? '');
+    $imageUrl = trim($_POST['image'] ?? '');
+    $categoryId = filter_var($categoryId, FILTER_VALIDATE_INT);
 
     if (
         $name === '' ||
@@ -51,6 +52,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Invalid price.";
     } elseif (!filter_var($stock, FILTER_VALIDATE_INT) || $stock < 0) {
         $error = "Invalid stock quantity.";
+    } elseif (!$categoryId || $categoryId < 1) {
+        $error = "Please select a valid category.";
+    } elseif ($imageUrl !== '' && !filter_var($imageUrl, FILTER_VALIDATE_URL)) {
+        $error = "Please enter a valid image URL.";
     } else {
 
         $stmt = $pdo->prepare("
@@ -60,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 price = ?,
                 stock = ?,
                 category_id = ?,
-                image_url = ?
+                image = ?
             WHERE id = ?
         ");
 
@@ -191,8 +196,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label>Image URL</label>
 
         <input type="url"
-               name="image_url"
-               value="<?= htmlspecialchars($product['image_url'] ?? '') ?>">
+               name="image"
+               value="<?= htmlspecialchars($product['image'] ?? '') ?>">
 
         <button type="submit">Update Product</button>
 

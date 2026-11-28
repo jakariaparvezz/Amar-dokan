@@ -1,0 +1,44 @@
+AMAR DOKAN — SOURCE REVIEW & FIX NOTES
+
+Reviewed against:
+- Simplify Amar Dokan MVP (3-day plan)
+- Analyse Sources Start Day 1
+- Analyse sources start Day 2
+- Uploaded project ZIP
+
+FIXES APPLIED
+1. index.php called isLoggedIn() but did not load includes/auth.php; this caused a fatal undefined-function error. Authentication include added.
+2. Homepage had loose account links outside the navbar. Replaced with one clean navbar that conditionally shows login/register or account/orders/logout and admin dashboard.
+3. Homepage category cards did not pass a category id. They now open filtered product listings.
+4. products.php originally searched with the same named PDO placeholder twice. Search now uses separate placeholders to work with native prepared statements.
+5. Product category filtering was missing. Added category selection and category_id filtering.
+6. products.php now has role-aware navigation.
+7. Product details now loads auth/session support, displays cart feedback, and includes CSRF token in add-to-cart form.
+8. Cart and add/update/remove actions now share the session/auth helper and verify CSRF tokens.
+9. Cart cleans out product IDs that no longer exist in the database.
+10. Checkout was a bare form with no page layout, order summary, or error display. Rebuilt it as a responsive page with cart summary, delivery form, COD display, CSRF token, and checkout errors.
+11. Place-order action now uses the correct login redirect when a session expires inside the actions folder.
+12. SQL schema was missing fields used by order-processing/admin code: orders.customer_name, notes, payment_method; order_items.product_name and line_total. Added these to the fresh-install SQL.
+13. order_items.product_id now allows NULL and uses ON DELETE SET NULL so deleting a product does not destroy old order snapshots.
+14. Admin add/edit product used image_url but schema and storefront use image. Updated to use image consistently.
+15. Admin products table now displays category name rather than numeric category ID.
+16. Product create/edit validation now validates category ID and image URL.
+17. Registration handles a duplicate-email race gracefully.
+18. Add-to-cart feedback avoids double HTML escaping.
+
+TESTS
+- PHP syntax lint: 34/34 PHP files passed.
+- JavaScript syntax check: passed.
+- Form action target check: all detected form targets exist.
+- Static internal PHP link target check: no missing targets detected.
+
+LIMITATION
+I could not run full database/browser integration tests here: this environment does not have MySQL/MariaDB or a PDO database driver installed. Please test with XAMPP after importing the database.
+
+DATABASE
+- Fresh install: import database/amar_dokan.sql into a new amar_dokan database.
+- Existing database from the earlier Day 1 SQL: run database/upgrade-existing-db.sql once. Back up the database first.
+
+NOT IMPLEMENTED / OUT OF MVP SCOPE
+- Retailer pages remain empty placeholders.
+- Online payment gateway, image file uploads, wholesale pricing, and retailer approval are not implemented.

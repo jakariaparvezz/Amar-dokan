@@ -144,7 +144,7 @@ $recentProducts = $stmt->fetchAll();
         <a href="dashboard.php">Dashboard</a>
         <a href="products.php">Manage Products</a>
         <a href="add-product.php">Add Product</a>
-        <a href="orders.php">Orders</a>
+        <a href="orders.php">Manage Orders</a>
         <a href="../index.php">View Store</a>
         <a href="../logout.php">Logout</a>
 

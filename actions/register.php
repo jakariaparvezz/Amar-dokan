@@ -61,12 +61,21 @@ $stmt = $pdo->prepare("
     VALUES (?, ?, ?, ?, 'customer')
 ");
 
-$stmt->execute([
-    $name,
-    $email,
-    $phone,
-    $hashedPassword
-]);
+try {
+    $stmt->execute([
+        $name,
+        $email,
+        $phone,
+        $hashedPassword
+    ]);
+} catch (PDOException $e) {
+    if ($e->getCode() === '23000') {
+        $_SESSION['register_error'] = "Email already registered.";
+        header("Location: ../register.php");
+        exit;
+    }
+    throw $e;
+}
 
 header("Location: ../login.php?registered=1");
 exit;

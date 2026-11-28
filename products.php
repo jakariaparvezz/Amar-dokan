@@ -1,30 +1,35 @@
-
 <?php
 require_once "includes/db.php";
+require_once "includes/auth.php";
 
 $search = trim($_GET["search"] ?? "");
+$categoryId = filter_input(INPUT_GET, "category_id", FILTER_VALIDATE_INT) ?: 0;
+$categories = $pdo->query("SELECT id, name FROM categories ORDER BY name")->fetchAll();
 
 $sql = "
     SELECT products.*, categories.name AS category_name
     FROM products
-    LEFT JOIN categories
-    ON products.category_id = categories.id
+    LEFT JOIN categories ON products.category_id = categories.id
 ";
-
 $params = [];
+$conditions = [];
 
 if ($search !== "") {
-    $sql .= " WHERE products.name LIKE :search
-              OR categories.name LIKE :search";
-
-    $params["search"] = "%$search%";
+    $conditions[] = "(products.name LIKE :search_name OR categories.name LIKE :search_category)";
+    $params["search_name"] = "%$search%";
+    $params["search_category"] = "%$search%";
 }
-
+if ($categoryId > 0) {
+    $conditions[] = "products.category_id = :category_id";
+    $params["category_id"] = $categoryId;
+}
+if ($conditions) {
+    $sql .= " WHERE " . implode(" AND ", $conditions);
+}
 $sql .= " ORDER BY products.id DESC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
-
 $products = $stmt->fetchAll();
 ?>
 
@@ -55,14 +60,30 @@ $products = $stmt->fetchAll();
                 value="<?= htmlspecialchars($search) ?>"
             >
 
+            <select name="category_id" aria-label="Filter category">
+                <option value="">All categories</option>
+                <?php foreach ($categories as $category): ?>
+                    <option value="<?= (int)$category['id'] ?>" <?= $categoryId === (int)$category['id'] ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($category['name']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
             <button type="submit">🔍</button>
         </form>
 
         <nav class="nav-links">
             <a href="index.php">Home</a>
             <a href="products.php">Products</a>
-            <a href="#">Login</a>
-            <a href="#">🛒 Cart</a>
+            <a href="cart.php">🛒 Cart</a>
+            <?php if (isLoggedIn()): ?>
+                <a href="my-account.php">My Account</a>
+                <a href="my-orders.php">My Orders</a>
+                <?php if ($_SESSION['user_role'] === 'admin'): ?><a href="admin/dashboard.php">Admin</a><?php endif; ?>
+                <a href="logout.php">Logout</a>
+            <?php else: ?>
+                <a href="login.php">Login</a>
+                <a href="register.php">Register</a>
+            <?php endif; ?>
         </nav>
 
         <button class="menu-toggle" id="menuToggle">☰</button>
@@ -80,10 +101,15 @@ $products = $stmt->fetchAll();
             </div>
         </div>
 
-        <?php if ($search !== ""): ?>
+        <?php if ($search !== "" || $categoryId > 0): ?>
             <p style="margin-bottom:20px">
-                Search results for:
-                <strong><?= htmlspecialchars($search) ?></strong>
+                <?php if ($search !== ""): ?>Search: <strong><?= htmlspecialchars($search) ?></strong><?php endif; ?>
+                <?php if ($categoryId > 0): ?>
+                    <?php foreach ($categories as $category): if ((int)$category['id'] === $categoryId): ?>
+                        Category: <strong><?= htmlspecialchars($category['name']) ?></strong>
+                    <?php endif; endforeach; ?>
+                <?php endif; ?>
+                <a href="products.php">Clear filters</a>
             </p>
         <?php endif; ?>
 

@@ -1,6 +1,7 @@
 
 <?php
 require_once "includes/db.php";
+require_once "includes/auth.php";
 
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
@@ -45,6 +46,8 @@ if ($id) {
         <nav class="nav-links">
             <a href="index.php">Home</a>
             <a href="products.php">Products</a>
+            <a href="cart.php">Cart</a>
+            <?php if (isLoggedIn()): ?><a href="my-account.php">Account</a><?php else: ?><a href="login.php">Login</a><?php endif; ?>
         </nav>
 
     </div>
@@ -52,6 +55,10 @@ if ($id) {
 
 <section class="section">
     <div class="container">
+        <?php if (!empty($_SESSION['cart_message'])): ?>
+            <p class="cart-message"><?= htmlspecialchars($_SESSION['cart_message']) ?></p>
+            <?php unset($_SESSION['cart_message']); ?>
+        <?php endif; ?>
 
         <?php if (!$product): ?>
 
@@ -101,16 +108,54 @@ if ($id) {
                     </p>
 
                     <?php if ($product["stock"] > 0): ?>
+                        
+                            <form action="actions/add-to-cart.php" method="POST">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
 
-                        <button class="primary-btn" type="button">
-                            Add to Cart
-                        </button>
+                                <input
+                                    type="hidden"
+                                    name="product_id"
+                                    value="<?= (int)$product['id'] ?>"
+                                >
 
-                    <?php else: ?>
+                                <div style="margin-bottom:15px;">
 
-                        <button class="primary-btn" disabled>
-                            Out of Stock
-                        </button>
+                                    <label for="quantity">
+                                        Quantity:
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        name="quantity"
+                                        id="quantity"
+                                        value="1"
+                                        min="1"
+                                        max="<?= (int)$product['stock'] ?>"
+                                        required
+                                    >
+
+                                </div>
+
+                                <?php if ((int)$product['stock'] > 0): ?>
+
+                                    <button type="submit" class="add-cart-btn">
+
+                                        🛒 Add to Cart
+
+                                    </button>
+
+                                <?php else: ?>
+
+                                    <button type="button" disabled>
+
+                                        Out of Stock
+
+                                    </button>
+
+                                <?php endif; ?>
+
+                            </form>
+
 
                     <?php endif; ?>
 

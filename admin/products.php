@@ -6,9 +6,10 @@ require_once '../includes/auth.php';
 requireAdmin();
 
 $stmt = $pdo->query("
-    SELECT *
+    SELECT products.*, categories.name AS category_name
     FROM products
-    ORDER BY id DESC
+    LEFT JOIN categories ON products.category_id = categories.id
+    ORDER BY products.id DESC
 ");
 
 $products = $stmt->fetchAll();
@@ -118,7 +119,7 @@ $products = $stmt->fetchAll();
 
                         <td><?= $product['stock'] ?></td>
 
-                        <td><?= $product['category_id'] ?></td>
+                        <td><?= htmlspecialchars($product['category_name'] ?? 'Uncategorized') ?></td>
 
                         <td>
 
@@ -127,7 +128,7 @@ $products = $stmt->fetchAll();
                                 Edit
                             </a>
 
-                            <form action="delete-product.php"
+                            <form action="delete-products.php"
                                   method="POST"
                                   style="display:inline;"
                                   onsubmit="return confirm('Delete this product?');">

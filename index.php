@@ -82,6 +82,40 @@ $popularProducts = $popularStmt->fetchAll();
      NAVBAR
 ========================================== -->
 
+<?php require_once 'includes/auth.php'; ?>
+
+<?php if (isLoggedIn()): ?>
+
+    <a href="my-account.php">
+        My Account
+    </a>
+
+    <?php if ($_SESSION['user_role'] === 'admin'): ?>
+
+        <a href="admin/dashboard.php">
+            Admin Dashboard
+        </a>
+
+    <?php endif; ?>
+
+    <a href="logout.php">
+        Logout
+    </a>
+
+<?php else: ?>
+
+    <a href="login.php">
+        Login
+    </a>
+
+    <a href="register.php">
+        Register
+    </a>
+
+<?php endif; ?>
+
+
+
 <header class="navbar">
 
     <div class="container nav-container">

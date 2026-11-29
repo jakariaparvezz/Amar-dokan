@@ -1,9 +1,9 @@
 <?php
 
-$host = "sql107.infinityfree.com";
-$dbname = "if0_43563454_amar_dokan";
-$username = "if0_43563454";
-$password = "JPJakaria";
+$host = "localhost";
+$dbname = "amar_dokan";
+$username = "root";
+$password = "";
 
 try {
 

@@ -67,7 +67,7 @@ if (!empty($cart)) {
 }
 
 // Delivery charge for MVP
-$delivery_charge = 0;
+$delivery_charge = 70;
 
 $total = $subtotal + $delivery_charge;
 

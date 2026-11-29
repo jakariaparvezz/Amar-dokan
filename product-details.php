@@ -138,10 +138,10 @@ if ($id) {
 
                                 <?php if ((int)$product['stock'] > 0): ?>
 
-                                    <button type="submit" class="add-cart-btn">
-
-                                        🛒 Add to Cart
-
+                                    <button type="submit" class="add-cart-btn details-cart-btn">
+                                        <span class="cart-icon">🛒</span>
+                                        <span>Add to Cart</span>
+                                        <span class="cart-arrow">→</span>
                                     </button>
 
                                 <?php else: ?>

@@ -127,10 +127,12 @@ $products = $stmt->fetchAll();
 
                         <div class="product-image">
 
-                            <img
-                                src="<?= htmlspecialchars($product["image"] ?? "") ?>"
-                                alt="<?= htmlspecialchars($product["name"]) ?>"
-                            >
+                            <a href="product-details.php?id=<?= (int)$product["id"] ?>">
+                                <img
+                                    src="<?= htmlspecialchars($product["image"] ?? "") ?>"
+                                    alt="<?= htmlspecialchars($product["name"]) ?>"
+                                >
+                            </a>
 
                         </div>
 

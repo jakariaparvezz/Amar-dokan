@@ -272,10 +272,12 @@ $popularProducts = $popularStmt->fetchAll();
                         <!-- PRODUCT IMAGE -->
                         <div class="product-image">
 
-                            <img
-                                src="<?= htmlspecialchars($product["image"] ?? "") ?>"
-                                alt="<?= htmlspecialchars($product["name"]) ?>"
-                            >
+                            <a href="product-details.php?id=<?= (int)$product["id"] ?>">
+                                <img
+                                    src="<?= htmlspecialchars($product["image"] ?? "") ?>"
+                                    alt="<?= htmlspecialchars($product["name"]) ?>"
+                                >
+                            </a>
 
                             <span class="product-badge">
 
@@ -438,10 +440,12 @@ $popularProducts = $popularStmt->fetchAll();
                         <!-- IMAGE -->
                         <div class="product-image">
 
-                            <img
-                                src="<?= htmlspecialchars($product["image"] ?? "") ?>"
-                                alt="<?= htmlspecialchars($product["name"]) ?>"
-                            >
+                            <a href="product-details.php?id=<?= (int)$product["id"] ?>">
+                                <img
+                                    src="<?= htmlspecialchars($product["image"] ?? "") ?>"
+                                    alt="<?= htmlspecialchars($product["name"]) ?>"
+                                >
+                            </a>
 
                         </div>
 

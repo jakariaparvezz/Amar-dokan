@@ -565,19 +565,36 @@ img {
     margin-bottom: 20px;
 }
 
-.promotion-image img {
-    height: 300px;
-    width: 100%;
-
-    object-fit: cover;
-
+/* Product Details Image */
+.promotion-image {
+    background: #f8faf8;
     border-radius: 18px;
+    padding: 15px;
+    overflow: hidden;
+}
 
-    transition: var(--transition);
+.promotion-image img {
+    width: 100%;
+    height: 350px;
+
+    object-fit: contain; /* Shows full image */
+    object-position: center;
+
+    background: #ffffff;
+    border-radius: 14px;
+
+    transition: transform 0.4s ease;
 }
 
 .promotion-image img:hover {
-    transform: scale(1.02);
+    transform: scale(1.04);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .promotion-image img {
+        height: 280px;
+    }
 }
 
 /* =========================
@@ -930,4 +947,124 @@ button:active {
 
 .view-all:hover {
     transform: translateX(4px);
+}
+
+/* ==============================
+   PRODUCT DETAILS - PREMIUM CART BUTTON
+============================== */
+
+.details-cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 16px 22px;
+
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.22);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.details-cart-btn:hover {
+    background: linear-gradient(135deg, #15803d, #166534);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(22, 163, 74, 0.35);
+}
+
+/* Click effect */
+.details-cart-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+}
+
+/* Cart icon */
+.details-cart-btn .cart-icon {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.details-cart-btn:hover .cart-icon {
+    transform: rotate(-10deg) scale(1.15);
+}
+
+/* Arrow */
+.details-cart-btn .cart-arrow {
+    margin-left: auto;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.details-cart-btn:hover .cart-arrow {
+    transform: translateX(5px);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .details-cart-btn {
+        padding: 15px;
+        font-size: 15px;
+    }
+}
+
+.product-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.product-image img {
+    cursor: pointer;
+    transition: transform 0.35s ease;
+}
+
+.product-image a:hover img {
+    transform: scale(1.06);
+}
+
+/* =================================
+   PRODUCT CARDS - EQUAL BUTTON ALIGNMENT
+================================= */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Product information fills remaining space */
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Product title consistent height */
+.product-info h3 {
+    min-height: 48px;
+}
+
+/* Push button to bottom */
+.product-info .add-cart-btn {
+    margin-top: auto;
+}
+
+/* Consistent spacing */
+.product-info {
+    gap: 10px;
 }

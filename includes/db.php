@@ -1,10 +1,9 @@
-
 <?php
 
-$host = "localhost";
-$dbname = "amar_dokan";
-$username = "root";
-$password = "";
+$host = "sql107.infinityfree.com";
+$dbname = "if0_43563454_amar_dokan";
+$username = "if0_43563454";
+$password = "JPJakaria";
 
 try {
 
@@ -14,19 +13,13 @@ try {
         $password
     );
 
-    $pdo->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
-
-    $pdo->setAttribute(
-        PDO::ATTR_DEFAULT_FETCH_MODE,
-        PDO::FETCH_ASSOC
-    );
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
 
-    die("Database connection failed.");
+    error_log($e->getMessage());
+    die("Database connection failed. Please try again later.");
 
 }
 ?>
